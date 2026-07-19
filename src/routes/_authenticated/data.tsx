@@ -183,7 +183,7 @@ function Data() {
   );
 }
 
-function Input({ label, value, onChange, ...rest }: any) {
+function Input({ label, value, onChange, ...rest }: { label: string; value: string; onChange: (v: string) => void; [k: string]: any }) {
   return (
     <div>
       <label className="mb-1.5 block text-xs font-semibold">{label}</label>

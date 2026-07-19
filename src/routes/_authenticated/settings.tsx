@@ -83,7 +83,7 @@ function Settings() {
   );
 }
 
-function Field({ label, value, onChange, className = "", ...rest }: any) {
+function Field({ label, value, onChange, className = "", ...rest }: { label: string; value: string; onChange: (v: string) => void; className?: string; [k: string]: any }) {
   return (
     <div className={className}>
       <label className="mb-1.5 block text-xs font-semibold">{label}</label>
@@ -92,7 +92,7 @@ function Field({ label, value, onChange, className = "", ...rest }: any) {
   );
 }
 
-function SelectField({ label, value, onChange, options }: any) {
+function SelectField({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: string[] }) {
   return (
     <div>
       <label className="mb-1.5 block text-xs font-semibold">{label}</label>

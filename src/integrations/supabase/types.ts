@@ -14,7 +14,237 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      ai_analyses: {
+        Row: {
+          carbon_footprint: number | null
+          company_id: string
+          created_at: string
+          estimated_savings: number | null
+          id: string
+          insights: Json | null
+          recommendations: Json | null
+          score: number | null
+          score_breakdown: Json | null
+          user_id: string
+        }
+        Insert: {
+          carbon_footprint?: number | null
+          company_id: string
+          created_at?: string
+          estimated_savings?: number | null
+          id?: string
+          insights?: Json | null
+          recommendations?: Json | null
+          score?: number | null
+          score_breakdown?: Json | null
+          user_id: string
+        }
+        Update: {
+          carbon_footprint?: number | null
+          company_id?: string
+          created_at?: string
+          estimated_savings?: number | null
+          id?: string
+          insights?: Json | null
+          recommendations?: Json | null
+          score?: number | null
+          score_breakdown?: Json | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_analyses_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_messages: {
+        Row: {
+          content: Json
+          created_at: string
+          id: string
+          role: string
+          thread_id: string
+          user_id: string
+        }
+        Insert: {
+          content: Json
+          created_at?: string
+          id?: string
+          role: string
+          thread_id: string
+          user_id: string
+        }
+        Update: {
+          content?: Json
+          created_at?: string
+          id?: string
+          role?: string
+          thread_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "chat_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_threads: {
+        Row: {
+          created_at: string
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      companies: {
+        Row: {
+          address: string | null
+          country: string | null
+          created_at: string
+          description: string | null
+          id: string
+          industry: string | null
+          name: string
+          size: string | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          address?: string | null
+          country?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          industry?: string | null
+          name: string
+          size?: string | null
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          address?: string | null
+          country?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          industry?: string | null
+          name?: string
+          size?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      consumption_entries: {
+        Row: {
+          amount: number
+          company_id: string
+          cost: number | null
+          created_at: string
+          file_url: string | null
+          id: string
+          notes: string | null
+          period_end: string | null
+          period_start: string | null
+          source: string | null
+          type: Database["public"]["Enums"]["consumption_type"]
+          unit: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          company_id: string
+          cost?: number | null
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          notes?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          source?: string | null
+          type: Database["public"]["Enums"]["consumption_type"]
+          unit: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          company_id?: string
+          cost?: number | null
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          notes?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          source?: string | null
+          type?: Database["public"]["Enums"]["consumption_type"]
+          unit?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consumption_entries_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +253,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      consumption_type: "electricity" | "water" | "fuel" | "gas"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +380,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      consumption_type: ["electricity", "water", "fuel", "gas"],
+    },
   },
 } as const

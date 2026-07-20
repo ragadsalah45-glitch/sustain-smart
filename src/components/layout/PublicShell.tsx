@@ -44,22 +44,26 @@ export function PublicNav() {
           ))}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
+          <LanguageSwitcher compact />
           {authed ? (
             <Link to="/dashboard" className="rounded-full bg-gradient-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-glow">
-              Open dashboard
+              {t("nav.openDashboard")}
             </Link>
           ) : (
             <>
-              <Link to="/auth" search={{ mode: "login" }} className="rounded-full px-4 py-2 text-sm font-medium">Log in</Link>
+              <Link to="/auth" search={{ mode: "login" }} className="rounded-full px-4 py-2 text-sm font-medium">{t("nav.login")}</Link>
               <Link to="/auth" search={{ mode: "signup" }} className="rounded-full bg-gradient-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-glow">
-                Get started
+                {t("nav.getStarted")}
               </Link>
             </>
           )}
         </div>
-        <button onClick={() => setOpen(!open)} className="md:hidden">
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitcher compact />
+          <button onClick={() => setOpen(!open)} aria-label="menu">
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
       {open && (
         <div className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-4 md:hidden">
@@ -68,7 +72,7 @@ export function PublicNav() {
               <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium hover:bg-white/60">{l.label}</Link>
             ))}
             <Link to={authed ? "/dashboard" : "/auth"} search={authed ? undefined : { mode: "login" }} onClick={() => setOpen(false)} className="mt-2 rounded-full bg-gradient-primary px-5 py-2.5 text-center text-sm font-semibold text-primary-foreground">
-              {authed ? "Open dashboard" : "Sign in"}
+              {authed ? t("nav.openDashboard") : t("nav.signIn")}
             </Link>
           </div>
         </div>

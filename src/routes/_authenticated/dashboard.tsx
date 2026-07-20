@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { computeScore, estimateCarbonKg, type ConsumptionSummary } from "@/lib/scoring";
 import { Zap, Droplets, Flame, Wind, TrendingDown, TrendingUp, Sparkles, ArrowRight, Building2, Upload } from "lucide-react";
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 function Dashboard() {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [company, setCompany] = useState<any>(null);
   const [totals, setTotals] = useState<ConsumptionSummary>({ electricity: 0, water: 0, fuel: 0, gas: 0 });
@@ -52,9 +54,9 @@ function Dashboard() {
       <AppLayout>
         <EmptyState
           icon={Building2}
-          title="Create your company profile"
-          desc="Tell us a little about your business — then upload your first bills."
-          action={<Link to="/settings" className="rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow">Set up company</Link>}
+          title={t("app.createCompany")}
+          desc={t("app.createCompanyDesc")}
+          action={<Link to="/settings" className="rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow">{t("app.setUpCompany")}</Link>}
         />
       </AppLayout>
     );
@@ -64,12 +66,12 @@ function Dashboard() {
     <AppLayout>
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-widest text-primary">Dashboard</div>
-          <h1 className="text-3xl font-bold md:text-4xl">Welcome back{company?.name ? `, ${company.name}` : ""}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Here's your sustainability snapshot.</p>
+          <div className="text-xs font-semibold uppercase tracking-widest text-primary">{t("app.dashboard")}</div>
+          <h1 className="text-3xl font-bold md:text-4xl">{t("app.welcomeBack")}{company?.name ? `, ${company.name}` : ""}</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{t("app.snapshot")}</p>
         </div>
         <Link to="/data" className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
-          <Upload className="h-4 w-4" /> Add data
+          <Upload className="h-4 w-4" /> {t("app.addData")}
         </Link>
       </header>
 

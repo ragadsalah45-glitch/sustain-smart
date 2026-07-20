@@ -11,6 +11,7 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import i18n, { applyDirection } from "@/i18n/config";
 import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
@@ -95,13 +96,16 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
+    applyDirection(i18n.language || "en");
+    const onLang = (lng: string) => applyDirection(lng);
+    i18n.on("languageChanged", onLang);
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
         router.invalidate();
         if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
       }
     });
-    return () => sub.subscription.unsubscribe();
+    return () => { sub.subscription.unsubscribe(); i18n.off("languageChanged", onLang); };
   }, [router, queryClient]);
   return (
     <QueryClientProvider client={queryClient}>

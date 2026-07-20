@@ -40,7 +40,7 @@ function Chat() {
     const tempId = `tmp-${Date.now()}`;
     setMessages((m) => [...m, { id: tempId, role: "user", text }]);
     try {
-      await send({ data: { threadId, message: text, lang: (typeof document !== "undefined" await send({ data: { threadId, message: text } })await send({ data: { threadId, message: text } }) document.documentElement.lang === "ar") ? "ar" : "en" } });
+      await send({ data: { threadId, message: text, lang: (typeof document !== "undefined" && document.documentElement.lang === "ar") ? "ar" : "en" } });
       await load();
     } catch (e: any) {
       toast.error(e.message ?? "Failed to send");

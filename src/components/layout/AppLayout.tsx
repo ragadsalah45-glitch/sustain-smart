@@ -29,7 +29,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
-    toast.success("Signed out");
+    toast.success(t("app.signedOut"));
     navigate({ to: "/auth", search: { mode: "login" }, replace: true });
   }
 
@@ -43,14 +43,17 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </div>
           <span>Sustain<span className="text-gradient">IQ</span></span>
         </Link>
-        <button onClick={() => setOpen(!open)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher compact />
+          <button onClick={() => setOpen(!open)} aria-label="menu">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+        </div>
       </div>
 
       <div className="flex">
         {/* Sidebar */}
         <aside
-          className={`fixed inset-y-0 left-0 z-30 w-72 transform border-r border-border/50 bg-white/70 backdrop-blur-xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
-            open ? "translate-x-0" : "-translate-x-full"
+          className={`fixed inset-y-0 start-0 z-30 w-72 transform border-e border-border/50 bg-white/70 backdrop-blur-xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+            open ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"
           }`}
         >
           <div className="flex h-full flex-col p-5">
@@ -60,6 +63,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               </div>
               <span className="text-lg">Sustain<span className="text-gradient">IQ</span></span>
             </Link>
+            <div className="mb-4 hidden lg:block"><LanguageSwitcher /></div>
             <nav className="flex-1 space-y-1">
               {items.map((i) => {
                 const Icon = i.icon;
@@ -82,7 +86,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               })}
             </nav>
             <button onClick={signOut} className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground/70 hover:bg-white/70">
-              <LogOut className="h-4 w-4" /> Sign out
+              <LogOut className="h-4 w-4" /> {t("app.signOut")}
             </button>
           </div>
         </aside>

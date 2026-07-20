@@ -38,7 +38,7 @@ function AIAnalysis() {
     if (!companyId) return;
     setRunning(true);
     try {
-      const res = await analyze({ data: { companyId } });
+      const res = await analyze({ data: { companyId, lang: (typeof document !== "undefined" && document.documentElement.lang === "ar") ? "ar" : "en" } });
       setAnalysis(res.analysis);
       toast.success("Analysis complete");
     } catch (e: any) {

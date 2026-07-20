@@ -3,15 +3,17 @@ import { Leaf, Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect } from "react";
-
-const links = [
-  { to: "/", label: "Home" },
-  { to: "/features", label: "Features" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
-];
+import { useTranslation } from "react-i18next";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export function PublicNav() {
+  const { t } = useTranslation();
+  const links = [
+    { to: "/", label: t("nav.home") },
+    { to: "/features", label: t("nav.features") },
+    { to: "/about", label: t("nav.about") },
+    { to: "/contact", label: t("nav.contact") },
+  ];
   const [open, setOpen] = useState(false);
   const [authed, setAuthed] = useState(false);
   useEffect(() => {

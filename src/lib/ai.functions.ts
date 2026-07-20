@@ -221,7 +221,7 @@ Totals — Electricity: ${totals.electricity} kWh, Water: ${totals.water} m³, F
 Reported cost: ${totalCost}
 Sustainability score: ${score}/100
 Estimated carbon: ${Math.round(carbon)} kg CO2e
-Top AI recommendations: ${(analysis?.recommendations ?? []).slice(0, 3).map((r: any) => r.title).join("; ") || "none yet"}
+Top AI recommendations: ${(Array.isArray(analysis?.recommendations) ? analysis.recommendations : []).slice(0, 3).map((r: any) => r?.title ?? "").join("; ") || "none yet"}
 Estimated annual savings from AI plan: ${analysis?.estimated_savings ?? 0}
 
 ${langInstruction(lang)}

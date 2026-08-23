@@ -18,6 +18,3 @@ getElementById('txt-score-status').innerText = t.scoreStatus;
   </script>
 </body>
 </html>
-        
-        
-    

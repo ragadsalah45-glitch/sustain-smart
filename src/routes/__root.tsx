@@ -11,7 +11,7 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import i18n, { applyDirection } from "@/i18n/config";
+import i18n, { applyDirection, getStoredLanguage } from "@/i18n/config";
 import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
@@ -96,7 +96,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
-    applyDirection(i18n.language || "en");
+    const stored = getStoredLanguage();
+    if (stored !== i18n.language) i18n.changeLanguage(stored);
+    applyDirection(stored);
     const onLang = (lng: string) => applyDirection(lng);
     i18n.on("languageChanged", onLang);
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {

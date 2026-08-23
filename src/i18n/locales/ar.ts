@@ -2,6 +2,26 @@ import type { Dict } from "./en";
 
 export const ar: Dict = {
   brand: "ساستين آي كيو",
+  credits: "تم بواسطة رغد الحمود وآمنه الخاطر",
+  footer: {
+    tagline: "استدامة مدعومة بالذكاء الاصطناعي للأعمال النامية.",
+    product: "المنتج",
+    company: "الشركة",
+    getStarted: "ابدأ الآن",
+    tryIt: "جرّب ساستين آي كيو",
+    rights: "جميع الحقوق محفوظة.",
+  },
+  contact: {
+    title: "لنتحدث عن الاستدامة",
+    subtitle: "أسئلة، عروض توضيحية، أو شراكات — يسعدنا تواصلك معنا.",
+    email: "البريد الإلكتروني",
+    name: "الاسم",
+    company: "الشركة",
+    message: "الرسالة",
+    send: "إرسال الرسالة",
+    sending: "جارٍ الإرسال…",
+    sent: "شكراً لك! سنتواصل معك قريباً.",
+  },
   nav: {
     home: "الرئيسية",
     features: "المميزات",
@@ -213,6 +233,9 @@ export const ar: Dict = {
     generating: "جارٍ التوليد…",
     generated: "تم توليد التقرير",
     downloadPdf: "تنزيل PDF",
+    downloadDocx: "تنزيل Word",
+    buildingDocx: "جارٍ إنشاء ملف Word…",
+    downloadedDocx: "تم تنزيل ملف Word",
     building: "جارٍ إنشاء ملف PDF…",
     downloaded: "تم تنزيل ملف PDF",
     generateFirst: "قم بتوليد تقريرك",

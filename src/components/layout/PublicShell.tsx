@@ -82,6 +82,7 @@ export function PublicNav() {
 }
 
 export function PublicFooter() {
+  const { t } = useTranslation();
   return (
     <footer className="mt-24 border-t border-border/50 bg-white/40 px-6 py-12">
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-4">
@@ -92,30 +93,31 @@ export function PublicFooter() {
             </div>
             <span>Sustain<span className="text-gradient">IQ</span></span>
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">AI-powered sustainability for growing businesses.</p>
+          <p className="mt-3 text-sm text-muted-foreground">{t("footer.tagline")}</p>
         </div>
         <div>
-          <div className="mb-3 text-sm font-semibold">Product</div>
+          <div className="mb-3 text-sm font-semibold">{t("footer.product")}</div>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/features">Features</Link></li>
-            <li><Link to="/dashboard">Dashboard</Link></li>
-            <li><Link to="/analytics">Analytics</Link></li>
+            <li><Link to="/features">{t("nav.features")}</Link></li>
+            <li><Link to="/reports">{t("app.reports")}</Link></li>
+            <li><Link to="/settings">{t("app.settings")}</Link></li>
           </ul>
         </div>
         <div>
-          <div className="mb-3 text-sm font-semibold">Company</div>
+          <div className="mb-3 text-sm font-semibold">{t("footer.company")}</div>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/about">About</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/about">{t("nav.about")}</Link></li>
+            <li><Link to="/contact">{t("nav.contact")}</Link></li>
           </ul>
         </div>
         <div>
-          <div className="mb-3 text-sm font-semibold">Get started</div>
-          <Link to="/auth" search={{ mode: "signup" }} className="inline-flex rounded-full bg-gradient-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-glow">Try SustainIQ</Link>
+          <div className="mb-3 text-sm font-semibold">{t("footer.getStarted")}</div>
+          <Link to="/auth" search={{ mode: "signup" }} className="inline-flex rounded-full bg-gradient-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-glow">{t("footer.tryIt")}</Link>
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-6xl border-t border-border/40 pt-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} SustainIQ. All rights reserved.
+        <div>© {new Date().getFullYear()} SustainIQ. {t("footer.rights")}</div>
+        <div className="mt-2 font-medium text-foreground/70">{t("credits")}</div>
       </div>
     </footer>
   );

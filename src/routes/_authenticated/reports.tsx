@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { computeScore, estimateCarbonKg, type ConsumptionSummary } from "@/lib/scoring";
 import { useServerFn } from "@tanstack/react-start";
 import { generateBusinessInsights } from "@/lib/ai.functions";
-import { Download, FileText, Sparkles, AlertTriangle, Leaf } from "lucide-react";
+import { Download, FileDown, FileText, Sparkles, AlertTriangle, Leaf } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/reports")({
@@ -25,6 +25,7 @@ function Reports() {
   const [bi, setBi] = useState<any>(null);
   const [biLoading, setBiLoading] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [downloadingDocx, setDownloadingDocx] = useState(false);
   const reportRef = useRef<HTMLDivElement>(null);
   const genBi = useServerFn(generateBusinessInsights);
 
@@ -111,6 +112,109 @@ function Reports() {
     impact: `${(Number(r.estimatedSavings) || 0).toLocaleString()} / +${r.scoreGain ?? 0}`,
   }));
 
+
+  async function downloadDocx() {
+    if (!company) return;
+    setDownloadingDocx(true);
+    try {
+      const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = await import("docx");
+      const rtl = lang === "ar";
+      const p = (text: string, opts: { bold?: boolean; size?: number } = {}) =>
+        new Paragraph({
+          bidirectional: rtl,
+          alignment: rtl ? AlignmentType.RIGHT : AlignmentType.LEFT,
+          spacing: { after: 120 },
+          children: [new TextRun({ text, bold: opts.bold, size: opts.size ?? 22, rightToLeft: rtl, font: "Arial" })],
+        });
+      const h = (text: string) =>
+        new Paragraph({
+          bidirectional: rtl,
+          alignment: rtl ? AlignmentType.RIGHT : AlignmentType.LEFT,
+          heading: HeadingLevel.HEADING_2,
+          spacing: { before: 240, after: 120 },
+          children: [new TextRun({ text, bold: true, size: 28, rightToLeft: rtl, font: "Arial" })],
+        });
+
+      const children: any[] = [
+        new Paragraph({
+          bidirectional: rtl,
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 240 },
+          children: [new TextRun({ text: t("reports.title"), bold: true, size: 40, rightToLeft: rtl, font: "Arial" })],
+        }),
+        p(t("reports.disclaimer")),
+        h(t("reports.companyOverview")),
+        p(`${t("reports.fields.name")}: ${company?.name ?? "—"}`),
+        p(`${t("reports.fields.industry")}: ${company?.industry ?? "—"}`),
+        p(`${t("reports.fields.size")}: ${company?.size ?? "—"}`),
+        p(`${t("reports.fields.country")}: ${company?.country ?? "—"}`),
+        p(`${t("reports.fields.generatedAt")}: ${new Date().toLocaleDateString(rtl ? "ar" : "en")}`),
+        h(t("reports.sections.s1")),
+        p(bi?.executiveSummary ?? t("reports.subtitle")),
+        h(t("reports.sections.s2")),
+        p(`${t("reports.kpi.score")}: ${score}/100`),
+        p(`${t("score.potential")}: ${potentialScore}/100`),
+        h(t("reports.sections.s3")),
+        p(`${t("reports.energy.consumption")}: ${totals.electricity.toLocaleString()} ${t("reports.units.kwh")}`),
+        h(t("reports.sections.s4")),
+        p(`${t("reports.waterSection.consumption")}: ${totals.water.toLocaleString()} ${t("reports.units.m3")}`),
+        h(t("reports.sections.s5")),
+        p(`${t("reports.fuelSection.consumption")}: ${totals.fuel.toLocaleString()} ${t("reports.units.liters")}`),
+        h(t("reports.sections.s6")),
+        p(`${t("reports.kpi.carbon")}: ${Math.round(carbon).toLocaleString()} ${t("reports.units.kgco2e")}`),
+        h(t("reports.sections.s8")),
+        ...kpiRows.map((r) => p(`${r.indicator}: ${r.value} (${r.framework})`)),
+        h(t("reports.sections.s9")),
+        ...(insights.length ? insights.map((ins) => p(`• ${ins.title} — ${ins.detail}`)) : [p("—")]),
+        h(t("reports.sections.s10")),
+        ...(recs.length
+          ? recs.flatMap((r) => [
+              p(`• ${r.title}`, { bold: true }),
+              p(`${r.detail ?? ""}`),
+            ])
+          : [p("—")]),
+        h(t("reports.sections.s11")),
+        p(`${t("reports.kpi.savings")}: ${savings.toLocaleString()}`),
+        h(t("reports.sections.s13")),
+        ...(monthlyPlan.length ? monthlyPlan.map((m) => p(`${m.month}: ${m.action} (${m.impact})`)) : [p("—")]),
+        h(t("reports.sections.s16")),
+        ...(bi
+          ? (["whatHappened", "whyHappened", "risks", "priority", "financial", "environmental", "inaction"] as const).flatMap((k) => [
+              p(t(`reports.biFields.${k}`), { bold: true }),
+              p(bi[k] ?? "—"),
+            ])
+          : [p("—")]),
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { before: 400 },
+          children: [new TextRun({ text: t("credits"), size: 20, rightToLeft: rtl, font: "Arial" })],
+        }),
+      ];
+
+      const doc = new Document({
+        styles: { default: { document: { run: { font: "Arial", size: 22 } } } },
+        sections: [
+          {
+            properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
+            children,
+          },
+        ],
+      });
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sustainiq-${company?.name ?? "report"}.docx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success(t("reports.downloadedDocx"));
+    } catch (e: any) {
+      toast.error(e?.message ?? "Word error");
+    } finally {
+      setDownloadingDocx(false);
+    }
+  }
+
   return (
     <AppLayout>
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -125,6 +229,9 @@ function Reports() {
           </button>
           <button onClick={downloadPDF} disabled={downloading} className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow disabled:opacity-60">
             <Download className="h-4 w-4" /> {downloading ? t("reports.building") : t("reports.downloadPdf")}
+          </button>
+          <button onClick={downloadDocx} disabled={downloadingDocx || !company} className="inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-6 py-3 text-sm font-semibold transition hover:bg-white disabled:opacity-60">
+            <FileDown className="h-4 w-4" /> {downloadingDocx ? t("reports.buildingDocx") : t("reports.downloadDocx")}
           </button>
         </div>
       </header>

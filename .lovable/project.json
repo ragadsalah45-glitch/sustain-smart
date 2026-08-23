@@ -1,4 +1,26 @@
-reports: 'التقارير',
+<button class="bg-slate-800 text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-slate-900 transition-colors" id="txt-btn-send">
+          إرسال الرسالة
+        </button>
+      </form>
+    </div>
+
+    <!-- الحقوق أسفل الصفحة -->
+    <footer class="text-center text-xs text-slate-400 border-t border-slate-200 pt-6 max-w-2xl mx-auto" id="txt-rights-footer">
+      تم بواسطة رغد الحمود وآمنه الخاطر
+    </footer>
+  </main>
+
+  <!-- Script التبديل بين اللغتين (AR / EN) -->
+  <script>
+    let currentLang = 'ar';
+
+    const translations = {
+      ar: {
+        dir: 'rtl',
+        langBtn: 'English (EN)',
+        dashboard: 'لوحة التحكم',
+        dataBills: 'البيانات والفواتير',
+        reports: 'التقارير',
         exportPdf: 'تصدير PDF',
         exportWord: 'تصدير Word (.docx)',
         profile: 'ملف الشركة',
@@ -21,6 +43,8 @@ reports: 'التقارير',
       en: {
         dir: 'ltr',
         langBtn: 'العربية (AR)',
+        dashboard: 'Dashboard',
+        dataBills: 'Data & Bills',
         reports: 'Reports',
         exportPdf: 'Export PDF',
         exportWord: 'Export Word (.docx)',
@@ -51,6 +75,8 @@ reports: 'التقارير',
       document.documentElement.lang = currentLang;
 
       document.getElementById('lang-btn-text').innerText = t.langBtn;
+      document.getElementById('txt-dashboard').innerText = t.dashboard;
+      document.getElementById('txt-data-bills').innerText = t.dataBills;
       document.getElementById('txt-reports').innerText = t.reports;
       document.getElementById('txt-export-pdf').innerText = t.exportPdf;
       document.getElementById('txt-export-word').innerText = t.exportWord;
@@ -70,7 +96,8 @@ reports: 'التقارير',
       document.getElementById('txt-label-message').innerText = t.labelMessage;
       document.getElementById('txt-btn-send').innerText = t.btnSend;
       document.getElementById('txt-rights-sidebar').innerText = t.rights;
-      document.getElementById('txt-rights-footer').innerText = t.rights;
+      document.getElementById('txt-rights-footer').
+innerText = t.rights;
     }
 
     lucide.createIcons();

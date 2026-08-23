@@ -89,7 +89,6 @@ function Dashboard() {
                 <Link to="/ai-analysis" className="inline-flex items-center gap-1.5 rounded-full bg-gradient-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-glow">
                   <Sparkles className="h-3.5 w-3.5" /> Run AI analysis
                 </Link>
-                <Link to="/score" className="rounded-full border border-border bg-white/60 px-4 py-2 text-xs font-semibold">See breakdown</Link>
               </div>
             </div>
           </div>

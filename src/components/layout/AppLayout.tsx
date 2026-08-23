@@ -30,7 +30,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-hero">
       {/* Mobile top bar */}
       <div className="glass sticky top-0 z-40 flex items-center justify-between px-4 py-3 lg:hidden">
-        <Link to="/dashboard" className="flex items-center gap-2 font-bold">
+        <Link to="/reports" className="flex items-center gap-2 font-bold">
           <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary">
             <Leaf className="h-4 w-4 text-white" />
           </div>
@@ -50,7 +50,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           }`}
         >
           <div className="flex h-full flex-col p-5">
-            <Link to="/dashboard" className="mb-8 flex items-center gap-2 font-bold">
+            <Link to="/reports" className="mb-8 flex items-center gap-2 font-bold">
               <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary shadow-glow">
                 <Leaf className="h-5 w-5 text-white" />
               </div>
@@ -81,6 +81,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
             <button onClick={signOut} className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground/70 hover:bg-white/70">
               <LogOut className="h-4 w-4" /> {t("app.signOut")}
             </button>
+            <div className="mt-4 border-t border-border/50 pt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
+              {t("credits")}
+            </div>
           </div>
         </aside>
 

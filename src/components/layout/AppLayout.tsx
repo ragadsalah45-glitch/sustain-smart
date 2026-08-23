@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Upload, Sparkles, Gauge, FileText, LineChart, MessageSquare, Beaker, Settings, LogOut, Leaf, Menu, X } from "lucide-react";
+import { FileText, Settings, LogOut, Leaf, Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -10,14 +10,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const items = [
-    { to: "/dashboard", label: t("app.dashboard"), icon: LayoutDashboard },
-    { to: "/data", label: t("app.data"), icon: Upload },
-    { to: "/ai-analysis", label: t("app.aiAnalysis"), icon: Sparkles },
-    { to: "/score", label: t("app.score"), icon: Gauge },
     { to: "/reports", label: t("app.reports"), icon: FileText },
-    { to: "/analytics", label: t("app.analytics"), icon: LineChart },
-    { to: "/simulator", label: t("app.simulator"), icon: Beaker },
-    { to: "/assistant", label: t("app.assistant"), icon: MessageSquare },
     { to: "/settings", label: t("app.settings"), icon: Settings },
   ] as const;
   const [open, setOpen] = useState(false);

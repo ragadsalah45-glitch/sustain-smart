@@ -1,4 +1,10 @@
-<!DOCTYPE html>
+
+  </header>
+
+  <!-- 1. القائمة الجانبية (Sidebar) بعد التعديل حسب الصورة -->
+  <aside id="sidebar" class="hidden md:flex w-full md:w-72 bg-white border-b md:border-b-0 md:border-r border-slate-200 p-6 flex-col justify-between shrink-0">
+    <div>
+      <div class="hidde<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -21,13 +27,7 @@
     </div>
     <button onclick="toggleMenu()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
       <i data-lucide="menu" class="w-6 h-6"></i>
-    </button>
-  </header>
-
-  <!-- 1. القائمة الجانبية (Sidebar) بعد التعديل حسب الصورة -->
-  <aside id="sidebar" class="hidden md:flex w-full md:w-72 bg-white border-b md:border-b-0 md:border-r border-slate-200 p-6 flex-col justify-between shrink-0">
-    <div>
-      <div class="hidden md:flex items-center gap-3 mb-8">
+    </button>n md:flex items-center gap-3 mb-8">
         <div class="p-2 bg-emerald-500 rounded-xl text-white">
           <i data-lucide="leaf" class="w-6 h-6"></i>
         </div>
